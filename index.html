@@ -577,6 +577,85 @@
             box-shadow: 0 5px 15px rgba(168, 236, 4, 0.4);
         }
 
+        /* Rating and Notes Section */
+        .editor-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .rating-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-right: 10px;
+            width: 60px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .rating-star {
+            color: #444;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .rating-star.filled {
+            color: #ffc107;
+        }
+
+        .rating-star:hover {
+            color: #ffc107;
+        }
+
+        .editor-note {
+            margin-top: 10px;
+        }
+
+        .note-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .note-text {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: var(--text-primary);
+            min-height: 60px;
+            resize: none;
+            width: 100%;
+        }
+
+        .note-text:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .delete-note {
+            background: none;
+            border: none;
+            color: var(--accent-purple);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .delete-note:hover {
+            background-color: rgba(114, 9, 183, 0.2);
+        }
+
         /* Location suggestions */
         .location-suggestions {
             position: absolute;
@@ -1042,6 +1121,38 @@
             let uniqueLocations = [];
             let uniqueSpecializations = [];
             let uniqueSoftware = [];
+            
+            // Load saved ratings and notes from localStorage
+            function loadSavedData() {
+                const savedRatings = localStorage.getItem('editorRatings');
+                const savedNotes = localStorage.getItem('editorNotes');
+                
+                return {
+                    ratings: savedRatings ? JSON.parse(savedRatings) : {},
+                    notes: savedNotes ? JSON.parse(savedNotes) : {}
+                };
+            }
+            
+            // Save ratings to localStorage
+            function saveRating(editorId, rating) {
+                const savedData = loadSavedData();
+                savedData.ratings[editorId] = rating;
+                localStorage.setItem('editorRatings', JSON.stringify(savedData.ratings));
+            }
+            
+            // Save note to localStorage
+            function saveNote(editorId, note) {
+                const savedData = loadSavedData();
+                savedData.notes[editorId] = note;
+                localStorage.setItem('editorNotes', JSON.stringify(savedData.notes));
+            }
+            
+            // Delete note from localStorage
+            function deleteNote(editorId) {
+                const savedData = loadSavedData();
+                delete savedData.notes[editorId];
+                localStorage.setItem('editorNotes', JSON.stringify(savedData.notes));
+            }
 
             // Fetch editors data from Supabase
             async function fetchEditorsData() {
@@ -1281,16 +1392,19 @@
                     return;
                 }
 
+                // Get saved ratings and notes
+                const savedData = loadSavedData();
+
                 // Create editor cards
                 filteredEditors.forEach((editor, index) => {
-                    const card = createEditorCard(editor);
+                    const card = createEditorCard(editor, savedData);
                     card.style.animationDelay = `${index * 0.1}s`;
                     container.appendChild(card);
                 });
             }
 
             // Create an editor card element
-            function createEditorCard(editor) {
+            function createEditorCard(editor, savedData) {
                 const card = document.createElement('div');
                 card.className = 'editor-card';
 
@@ -1305,6 +1419,10 @@
                         </div>
                     </div>
                 `).join('');
+
+                // Get saved rating and note for this editor
+                const savedRating = savedData.ratings[editor.id] || 0;
+                const savedNote = savedData.notes[editor.id] || '';
 
                 card.innerHTML = `
                     <div class="editor-header">
@@ -1337,6 +1455,25 @@
                             <div class="editor-skills-title">Top Skills</div>
                             ${skills || '<p class="text-secondary">No skills listed</p>'}
                         </div>
+                        
+                        <!-- Rating Section -->
+                        <div class="editor-rating">
+                            <div class="rating-label">Rating:</div>
+                            <div class="rating-stars" data-editor-id="${editor.id}">
+                                ${[1, 2, 3, 4, 5].map(star => 
+                                    `<i class="fas fa-star rating-star ${star <= savedRating ? 'filled' : ''}" data-rating="${star}"></i>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Note Section -->
+                        <div class="editor-note">
+                            <div class="note-label">
+                                <span>Note:</span>
+                                ${savedNote ? `<button class="delete-note" data-editor-id="${editor.id}"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                            </div>
+                            <textarea class="note-text" data-editor-id="${editor.id}" placeholder="Add a note about this editor...">${savedNote}</textarea>
+                        </div>
                     </div>
                     <div class="editor-footer">
                         <div class="editor-rate">$${editor.hourly_rate || '0'}/hr</div>
@@ -1357,6 +1494,90 @@
 
                 viewBtn.addEventListener('click', () => showEditorProfile(editor));
                 connectBtn.addEventListener('click', () => connectOnWhatsApp(editor));
+                
+                // Add event listeners to rating stars
+                const ratingStars = card.querySelectorAll('.rating-star');
+                ratingStars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.dataset.rating);
+                        const editorId = this.closest('.rating-stars').dataset.editorId;
+                        
+                        // Update UI
+                        ratingStars.forEach(s => {
+                            if (parseInt(s.dataset.rating) <= rating) {
+                                s.classList.add('filled');
+                            } else {
+                                s.classList.remove('filled');
+                            }
+                        });
+                        
+                        // Save to localStorage
+                        saveRating(editorId, rating);
+                        showToast('Rating Saved', `You rated this editor ${rating} stars.`, 'success');
+                    });
+                });
+                
+                // Add event listener to note textarea
+                const noteTextarea = card.querySelector('.note-text');
+                noteTextarea.addEventListener('input', function() {
+                    const editorId = this.dataset.editorId;
+                    const note = this.value;
+                    
+                    // Save to localStorage
+                    saveNote(editorId, note);
+                    
+                    // Show/hide delete button
+                    const deleteBtn = card.querySelector('.delete-note');
+                    if (note.trim()) {
+                        if (!deleteBtn) {
+                            const noteLabel = card.querySelector('.note-label');
+                            const newDeleteBtn = document.createElement('button');
+                            newDeleteBtn.className = 'delete-note';
+                            newDeleteBtn.dataset.editorId = editorId;
+                            newDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+                            noteLabel.appendChild(newDeleteBtn);
+                            
+                            // Add event listener to new delete button
+                            newDeleteBtn.addEventListener('click', function() {
+                                const editorId = this.dataset.editorId;
+                                const noteTextarea = card.querySelector('.note-text');
+                                
+                                // Clear note
+                                noteTextarea.value = '';
+                                
+                                // Remove from localStorage
+                                deleteNote(editorId);
+                                
+                                // Remove delete button
+                                this.remove();
+                                
+                                showToast('Note Deleted', 'The note has been deleted.', 'success');
+                            });
+                        }
+                    } else if (deleteBtn) {
+                        deleteBtn.remove();
+                    }
+                });
+                
+                // Add event listener to delete button if it exists
+                const deleteBtn = card.querySelector('.delete-note');
+                if (deleteBtn) {
+                    deleteBtn.addEventListener('click', function() {
+                        const editorId = this.dataset.editorId;
+                        const noteTextarea = card.querySelector('.note-text');
+                        
+                        // Clear note
+                        noteTextarea.value = '';
+                        
+                        // Remove from localStorage
+                        deleteNote(editorId);
+                        
+                        // Remove delete button
+                        this.remove();
+                        
+                        showToast('Note Deleted', 'The note has been deleted.', 'success');
+                    });
+                }
 
                 return card;
             }
@@ -1447,6 +1668,11 @@
                     </div>
                 `).join('');
 
+                // Get saved rating and note for this editor
+                const savedData = loadSavedData();
+                const savedRating = savedData.ratings[editor.id] || 0;
+                const savedNote = savedData.notes[editor.id] || '';
+
                 const profileContent = document.getElementById('editorProfileContent');
                 profileContent.innerHTML = `
                     <div class="row">
@@ -1457,6 +1683,16 @@
                             <h4 class="mt-3">${editor.name || 'Unknown Editor'}</h4>
                             <p><i class="fas fa-map-marker-alt me-1"></i> ${editor.location || 'Unknown Location'}</p>
                             <div class="editor-rate d-inline-block mt-2">$${editor.hourly_rate || '0'}/hr</div>
+                            
+                            <!-- Rating Section in Modal -->
+                            <div class="editor-rating mt-3">
+                                <div class="rating-label">Rating:</div>
+                                <div class="rating-stars" data-editor-id="${editor.id}">
+                                    ${[1, 2, 3, 4, 5].map(star => 
+                                        `<i class="fas fa-star rating-star ${star <= savedRating ? 'filled' : ''}" data-rating="${star}"></i>`
+                                    ).join('')}
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-8">
                             <div class="profile-section">
@@ -1520,12 +1756,179 @@
                                     </div>
                                 </div>
                             </div>
+                            
+                            <!-- Note Section in Modal -->
+                            <div class="profile-section">
+                                <h5>Notes</h5>
+                                <div class="note-label">
+                                    <span>Add a note about this editor:</span>
+                                    ${savedNote ? `<button class="delete-note" data-editor-id="${editor.id}"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                                </div>
+                                <textarea class="note-text" data-editor-id="${editor.id}" placeholder="Add a note about this editor..." rows="3">${savedNote}</textarea>
+                            </div>
                         </div>
                     </div>
                 `;
 
                 const modal = new bootstrap.Modal(document.getElementById('editorProfileModal'));
                 modal.show();
+                
+                // Add event listeners to rating stars in modal
+                setTimeout(() => {
+                    const modalRatingStars = document.querySelectorAll('#editorProfileModal .rating-star');
+                    modalRatingStars.forEach(star => {
+                        star.addEventListener('click', function() {
+                            const rating = parseInt(this.dataset.rating);
+                            const editorId = this.closest('.rating-stars').dataset.editorId;
+                            
+                            // Update UI
+                            modalRatingStars.forEach(s => {
+                                if (parseInt(s.dataset.rating) <= rating) {
+                                    s.classList.add('filled');
+                                } else {
+                                    s.classList.remove('filled');
+                                }
+                            });
+                            
+                            // Save to localStorage
+                            saveRating(editorId, rating);
+                            showToast('Rating Saved', `You rated this editor ${rating} stars.`, 'success');
+                            
+                            // Update the card rating as well
+                            const cardRatingStars = document.querySelector(`.editor-card .rating-stars[data-editor-id="${editorId}"]`);
+                            if (cardRatingStars) {
+                                const cardStars = cardRatingStars.querySelectorAll('.rating-star');
+                                cardStars.forEach(s => {
+                                    if (parseInt(s.dataset.rating) <= rating) {
+                                        s.classList.add('filled');
+                                    } else {
+                                        s.classList.remove('filled');
+                                    }
+                                });
+                            }
+                        });
+                    });
+                    
+                    // Add event listener to note textarea in modal
+                    const modalNoteTextarea = document.querySelector('#editorProfileModal .note-text');
+                    modalNoteTextarea.addEventListener('input', function() {
+                        const editorId = this.dataset.editorId;
+                        const note = this.value;
+                        
+                        // Save to localStorage
+                        saveNote(editorId, note);
+                        
+                        // Show/hide delete button
+                        const deleteBtn = document.querySelector('#editorProfileModal .delete-note');
+                        if (note.trim()) {
+                            if (!deleteBtn) {
+                                const noteLabel = document.querySelector('#editorProfileModal .note-label');
+                                const newDeleteBtn = document.createElement('button');
+                                newDeleteBtn.className = 'delete-note';
+                                newDeleteBtn.dataset.editorId = editorId;
+                                newDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+                                noteLabel.appendChild(newDeleteBtn);
+                                
+                                // Add event listener to new delete button
+                                newDeleteBtn.addEventListener('click', function() {
+                                    const editorId = this.dataset.editorId;
+                                    const noteTextarea = document.querySelector('#editorProfileModal .note-text');
+                                    
+                                    // Clear note
+                                    noteTextarea.value = '';
+                                    
+                                    // Remove from localStorage
+                                    deleteNote(editorId);
+                                    
+                                    // Remove delete button
+                                    this.remove();
+                                    
+                                    showToast('Note Deleted', 'The note has been deleted.', 'success');
+                                    
+                                    // Update the card note as well
+                                    const cardNoteTextarea = document.querySelector(`.editor-card .note-text[data-editor-id="${editorId}"]`);
+                                    if (cardNoteTextarea) {
+                                        cardNoteTextarea.value = '';
+                                        const cardDeleteBtn = cardNoteTextarea.parentElement.querySelector('.delete-note');
+                                        if (cardDeleteBtn) {
+                                            cardDeleteBtn.remove();
+                                        }
+                                    }
+                                });
+                            }
+                        } else if (deleteBtn) {
+                            deleteBtn.remove();
+                        }
+                        
+                        // Update the card note as well
+                        const cardNoteTextarea = document.querySelector(`.editor-card .note-text[data-editor-id="${editorId}"]`);
+                        if (cardNoteTextarea) {
+                            cardNoteTextarea.value = note;
+                            
+                            // Show/hide delete button in card
+                            const cardDeleteBtn = cardNoteTextarea.parentElement.querySelector('.delete-note');
+                            if (note.trim()) {
+                                if (!cardDeleteBtn) {
+                                    const noteLabel = cardNoteTextarea.parentElement.querySelector('.note-label');
+                                    const newDeleteBtn = document.createElement('button');
+                                    newDeleteBtn.className = 'delete-note';
+                                    newDeleteBtn.dataset.editorId = editorId;
+                                    newDeleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+                                    noteLabel.appendChild(newDeleteBtn);
+                                    
+                                    // Add event listener to new delete button
+                                    newDeleteBtn.addEventListener('click', function() {
+                                        const editorId = this.dataset.editorId;
+                                        const noteTextarea = this.parentElement.nextElementSibling;
+                                        
+                                        // Clear note
+                                        noteTextarea.value = '';
+                                        
+                                        // Remove from localStorage
+                                        deleteNote(editorId);
+                                        
+                                        // Remove delete button
+                                        this.remove();
+                                        
+                                        showToast('Note Deleted', 'The note has been deleted.', 'success');
+                                    });
+                                }
+                            } else if (cardDeleteBtn) {
+                                cardDeleteBtn.remove();
+                            }
+                        }
+                    });
+                    
+                    // Add event listener to delete button in modal if it exists
+                    const modalDeleteBtn = document.querySelector('#editorProfileModal .delete-note');
+                    if (modalDeleteBtn) {
+                        modalDeleteBtn.addEventListener('click', function() {
+                            const editorId = this.dataset.editorId;
+                            const noteTextarea = document.querySelector('#editorProfileModal .note-text');
+                            
+                            // Clear note
+                            noteTextarea.value = '';
+                            
+                            // Remove from localStorage
+                            deleteNote(editorId);
+                            
+                            // Remove delete button
+                            this.remove();
+                            
+                            showToast('Note Deleted', 'The note has been deleted.', 'success');
+                            
+                            // Update the card note as well
+                            const cardNoteTextarea = document.querySelector(`.editor-card .note-text[data-editor-id="${editorId}"]`);
+                            if (cardNoteTextarea) {
+                                cardNoteTextarea.value = '';
+                                const cardDeleteBtn = cardNoteTextarea.parentElement.querySelector('.delete-note');
+                                if (cardDeleteBtn) {
+                                    cardDeleteBtn.remove();
+                                }
+                            }
+                        });
+                    }
+                }, 300);
             }
 
             // Connect on WhatsApp
