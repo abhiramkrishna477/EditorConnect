@@ -42,6 +42,159 @@
             overflow-x: hidden;
         }
 
+        /* Lockscreen Styles */
+        .lockscreen-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--bg-dark), #161b22, #1a1f2e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .lockscreen-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 20s infinite ease-in-out;
+        }
+        .lockscreen-orb1 { width: 300px; height: 300px; background-color: var(--primary-green); top: -150px; right: -150px; animation-delay: 0s; }
+        .lockscreen-orb2 { width: 250px; height: 250px; background-color: var(--accent-cyan); bottom: -125px; left: -125px; animation-delay: 5s; }
+        .lockscreen-orb3 { width: 200px; height: 200px; background-color: var(--accent-purple); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 10s; }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .lockscreen-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lockscreen-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lockscreen-logo i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .lockscreen-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .lockscreen-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 12px 15px;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: var(--input-bg);
+            border-color: var(--primary-green);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.25rem rgba(168, 236, 4, 0.25);
+            outline: none;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-dark));
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(168, 236, 4, 0.4);
+        }
+
+        .error-message {
+            background: rgba(114, 9, 183, 0.2);
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .main-content {
+            display: none;
+        }
+
         .bg-animation {
             position: fixed;
             width: 100%;
@@ -52,12 +205,6 @@
             background: linear-gradient(45deg, var(--bg-dark), #161b22, #1a1f2e);
             background-size: 400% 400%;
             animation: gradientShift 15s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
         }
 
         .orb {
@@ -71,11 +218,6 @@
         .orb1 { width: 300px; height: 300px; background-color: var(--primary-green); top: -150px; right: -150px; animation-delay: 0s; }
         .orb2 { width: 250px; height: 250px; background-color: var(--accent-cyan); bottom: -125px; left: -125px; animation-delay: 5s; }
         .orb3 { width: 200px; height: 200px; background-color: var(--accent-purple); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 10s; }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.1); }
-            66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
 
         .container {
             max-width: 1400px;
@@ -243,7 +385,7 @@
             color: var(--text-secondary);
         }
 
-        .form-control, .form-select {
+        .form-select {
             background: var(--input-bg);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
@@ -251,7 +393,7 @@
             padding: 10px 15px;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-select:focus {
             background: var(--input-bg);
             border-color: var(--primary-green);
             color: var(--text-primary);
@@ -279,11 +421,6 @@
             height: 100%;
             display: flex;
             flex-direction: column;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .editor-card:hover {
@@ -621,724 +758,827 @@
     </style>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
+    <!-- Lockscreen -->
+    <div class="lockscreen-container" id="lockscreen">
+        <div class="lockscreen-orb lockscreen-orb1"></div>
+        <div class="lockscreen-orb lockscreen-orb2"></div>
+        <div class="lockscreen-orb lockscreen-orb3"></div>
+        
+        <div class="lockscreen-card">
+            <div class="lockscreen-logo">
+                <i class="fas fa-video"></i>
+                <h2 class="lockscreen-title">HeliosEditorConnect</h2>
+                <p class="lockscreen-subtitle">Enter your credentials to access the editor database</p>
+            </div>
+            
+            <div class="error-message" id="loginError">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Invalid username or password. Please try again.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your username" required="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required="">
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-lock me-2"></i>
+                    Unlock Database
+                </button>
+            </form>
+        </div>
+    </div>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg">
+    <!-- Main Content (Hidden until authenticated) -->
+    <div class="main-content" id="mainContent">
+        <div class="bg-animation"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#"><i class="fas fa-video me-2"></i>HeliosEditorConnect</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"><i class="fas fa-users me-1"></i>Editors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="refreshData"><i class="fas fa-sync-alt me-1"></i>Refresh</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
         <div class="container">
-            <a class="navbar-brand" href="#"><i class="fas fa-video me-2"></i>HeliosEditorConnect</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-users me-1"></i>Editors</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" id="refreshData"><i class="fas fa-sync-alt me-1"></i>Refresh</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"><i class="fas fa-cog me-1"></i>Settings</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+            <header>
+                <h1>EditorConnect</h1>
+                <p class="subtitle">Editors data from Helios Crew!</p>
+            </header>
 
-    <div class="container">
-        <header>
-            <h1>HeliosEditorConnect</h1>
-            <p class="subtitle">Editors data from Helios Crew!</p>
-        </header>
-
-        <!-- Database Info Section -->
-        <div class="db-info">
-            <div class="db-status">
-                <div class="db-status-indicator" id="dbStatusIndicator"></div>
-                <div class="db-info-text" id="dbStatusText">Connecting to Supabase Database...</div>
-            </div>
-            <div class="db-stats">
-                <div class="db-stat">
-                    <div class="db-stat-value" id="editorCount">0</div>
-                    <div class="db-stat-label">Editors</div>
+            <!-- Database Info Section -->
+            <div class="db-info">
+                <div class="db-status">
+                    <div class="db-status-indicator" id="dbStatusIndicator"></div>
+                    <div class="db-info-text" id="dbStatusText">Connecting to Supabase Database...</div>
                 </div>
-                <div class="db-stat">
-                    <div class="db-stat-value" id="skillCount">0</div>
-                    <div class="db-stat-label">Skills</div>
-                </div>
-                <div class="db-stat">
-                    <div class="db-stat-value" id="locationCount">0</div>
-                    <div class="db-stat-label">Locations</div>
+                <div class="db-stats">
+                    <div class="db-stat">
+                        <div class="db-stat-value" id="editorCount">0</div>
+                        <div class="db-stat-label">Editors</div>
+                    </div>
+                    <div class="db-stat">
+                        <div class="db-stat-value" id="skillCount">0</div>
+                        <div class="db-stat-label">Skills</div>
+                    </div>
+                    <div class="db-stat">
+                        <div class="db-stat-value" id="locationCount">0</div>
+                        <div class="db-stat-label">Locations</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Filter Section -->
-        <div class="filter-section">
-            <h2 class="filter-title"><i class="fas fa-filter me-2"></i>Filter Editors</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="filter-group position-relative">
-                        <label for="locationFilter">Location</label>
-                        <input type="text" class="form-control" id="locationFilter" placeholder="Enter location">
-                        <div class="location-suggestions" id="locationSuggestions"></div>
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h2 class="filter-title"><i class="fas fa-filter me-2"></i>Filter Editors</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="filter-group position-relative">
+                            <label for="locationFilter">Location</label>
+                            <input type="text" class="form-control" id="locationFilter" placeholder="Enter location">
+                            <div class="location-suggestions" id="locationSuggestions"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="specializationFilter">Specialization</label>
+                            <select class="form-select" id="specializationFilter">
+                                <option value="">All Specializations</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="softwareFilter">Software</label>
+                            <select class="form-select" id="softwareFilter">
+                                <option value="">All Software</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="experienceFilter">Years of Experience</label>
+                            <select class="form-select" id="experienceFilter">
+                                <option value="">All Experience Levels</option>
+                                <option value="1">1+ Years</option>
+                                <option value="3">3+ Years</option>
+                                <option value="5">5+ Years</option>
+                                <option value="10">10+ Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="rateFilter">Hourly Rate</label>
+                            <select class="form-select" id="rateFilter">
+                                <option value="">All Rates</option>
+                                <option value="25">Under $25/hr</option>
+                                <option value="50">$25 - $50/hr</option>
+                                <option value="75">$50 - $75/hr</option>
+                                <option value="100">$75 - $100/hr</option>
+                                <option value="101">Over $100/hr</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="workTypeFilter">Preferred Work Type</label>
+                            <select class="form-select" id="workTypeFilter">
+                                <option value="">All Work Types</option>
+                                <option value="Remote">Remote</option>
+                                <option value="On-site">On-site</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn-submit" id="applyFilters"><i class="fas fa-check me-2"></i>Apply Filters</button>
+                        <button class="btn-submit" id="resetFilters" style="background: linear-gradient(135deg, var(--accent-purple), #560bad);"><i class="fas fa-redo me-2"></i>Reset Filters</button>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
-                        <label for="specializationFilter">Specialization</label>
-                        <select class="form-select" id="specializationFilter">
-                            <option value="">All Specializations</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
-                        <label for="softwareFilter">Software</label>
-                        <select class="form-select" id="softwareFilter">
-                            <option value="">All Software</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
-                        <label for="experienceFilter">Years of Experience</label>
-                        <select class="form-select" id="experienceFilter">
-                            <option value="">All Experience Levels</option>
-                            <option value="1">1+ Years</option>
-                            <option value="3">3+ Years</option>
-                            <option value="5">5+ Years</option>
-                            <option value="10">10+ Years</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
-                        <label for="rateFilter">Hourly Rate</label>
-                        <select class="form-select" id="rateFilter">
-                            <option value="">All Rates</option>
-                            <option value="25">Under $25/hr</option>
-                            <option value="50">$25 - $50/hr</option>
-                            <option value="75">$50 - $75/hr</option>
-                            <option value="100">$75 - $100/hr</option>
-                            <option value="101">Over $100/hr</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="filter-group">
-                        <label for="workTypeFilter">Preferred Work Type</label>
-                        <select class="form-select" id="workTypeFilter">
-                            <option value="">All Work Types</option>
-                            <option value="Remote">Remote</option>
-                            <option value="On-site">On-site</option>
-                            <option value="Hybrid">Hybrid</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-12">
-                    <button class="btn-submit" id="applyFilters"><i class="fas fa-check me-2"></i>Apply Filters</button>
-                    <button class="btn-submit" id="resetFilters" style="background: linear-gradient(135deg, var(--accent-purple), #560bad);"><i class="fas fa-redo me-2"></i>Reset Filters</button>
-                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-container" id="loadingContainer">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Editor Cards -->
+            <div class="editor-grid" id="editorGrid" style="display: none;">
+                <!-- Editor cards will be dynamically inserted here -->
             </div>
         </div>
 
-        <!-- Loading State -->
-        <div class="loading-container" id="loadingContainer">
-            <div class="spinner"></div>
+        <!-- Editor Profile Modal -->
+        <div class="modal fade" id="editorProfileModal" tabindex="-1" aria-labelledby="editorProfileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editorProfileModalLabel">Editor Profile</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="editorProfileContent">
+                        <!-- Profile content will be dynamically inserted here -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success" id="modalConnectBtn">
+                            <i class="fab fa-whatsapp me-2"></i>Connect on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Editor Cards -->
-        <div class="editor-grid" id="editorGrid" style="display: none;">
-            <!-- Editor cards will be dynamically inserted here -->
-        </div>
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
     </div>
-
-    <!-- Editor Profile Modal -->
-    <div class="modal fade" id="editorProfileModal" tabindex="-1" aria-labelledby="editorProfileModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editorProfileModalLabel">Editor Profile</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body" id="editorProfileContent">
-                    <!-- Profile content will be dynamically inserted here -->
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-success" id="modalConnectBtn">
-                        <i class="fab fa-whatsapp me-2"></i>Connect on WhatsApp
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script>
-        // Initialize Supabase client
-        const supabaseUrl = 'https://weiqjcmkkeuqxodkoqpd.supabase.co';
-        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlaXFqY21ra2V1cXhvZGtvcXBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTMxMzgsImV4cCI6MjA3NzMyOTEzOH0.9hvIDbStGyFStnG0FJl_9w0LSbzcru9tf6drJ_uAKts';
-        const supabase = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
-
-        // State management
-        let editorsData = [];
-        let filteredEditors = [];
-        let currentEditor = null;
-        let selectedLocationIndex = -1;
-        let uniqueLocations = [];
-        let uniqueSpecializations = [];
-        let uniqueSoftware = [];
-
-        // Initialize the page
+        // Authentication credentials
+        const VALID_USERNAME = 'Helios';
+        const VALID_PASSWORD = 'abhiram';
+        
+        // Check if user is already authenticated
         document.addEventListener('DOMContentLoaded', function() {
-            setupEventListeners();
-            fetchEditorsData();
+            if (sessionStorage.getItem('authenticated') === 'true') {
+                showMainContent();
+                initializeApp();
+            } else {
+                setupLockscreen();
+            }
         });
-
-        // Fetch editors data from Supabase
-        async function fetchEditorsData() {
-            try {
-                // Update status to connecting
-                updateDatabaseStatus('Connecting to Supabase Database...', 'connecting');
+        
+        // Setup lockscreen functionality
+        function setupLockscreen() {
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginError = document.getElementById('loginError');
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
                 
-                // Fetch editors with their skills
-                const { data: editors, error: editorsError } = await supabase
-                    .from('editors')
-                    .select('*');
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
                 
-                if (editorsError) {
-                    throw editorsError;
+                if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                    // Authentication successful
+                    sessionStorage.setItem('authenticated', 'true');
+                    loginError.style.display = 'none';
+                    
+                    // Transition to main content
+                    document.getElementById('lockscreen').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('lockscreen').style.display = 'none';
+                        showMainContent();
+                        initializeApp();
+                    }, 500);
+                } else {
+                    // Authentication failed
+                    loginError.style.display = 'block';
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                    usernameInput.focus();
                 }
+            });
+        }
+        
+        // Show main content after successful authentication
+        function showMainContent() {
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('lockscreen').style.display = 'none';
+            
+            // Setup logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('authenticated');
+                location.reload();
+            });
+        }
+        
+        // Initialize the main application
+        function initializeApp() {
+            // Initialize Supabase client
+            const supabaseUrl = 'https://weiqjcmkkeuqxodkoqpd.supabase.co';
+            const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlaXFqY21ra2V1cXhvZGtvcXBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTMxMzgsImV4cCI6MjA3NzMyOTEzOH0.9hvIDbStGyFStnG0FJl_9w0LSbzcru9tf6drJ_uAKts';
+            const supabase = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+            // State management
+            let editorsData = [];
+            let filteredEditors = [];
+            let currentEditor = null;
+            let selectedLocationIndex = -1;
+            let uniqueLocations = [];
+            let uniqueSpecializations = [];
+            let uniqueSoftware = [];
+
+            // Fetch editors data from Supabase
+            async function fetchEditorsData() {
+                try {
+                    // Update status to connecting
+                    updateDatabaseStatus('Connecting to Supabase Database...', 'connecting');
+                    
+                    // Fetch editors with their skills
+                    const { data: editors, error: editorsError } = await supabase
+                        .from('editors')
+                        .select('*');
+                    
+                    if (editorsError) {
+                        throw editorsError;
+                    }
+                    
+                    // Fetch skills for each editor
+                    const editorsWithSkills = await Promise.all(
+                        editors.map(async (editor) => {
+                            const { data: skills, error: skillsError } = await supabase
+                                .from('editor_skills')
+                                .select('*')
+                                .eq('editor_id', editor.id);
+                            
+                            if (skillsError) {
+                                console.error('Error fetching skills for editor', editor.id, skillsError);
+                                return { ...editor, skills: [] };
+                            }
+                            
+                            return { ...editor, skills };
+                        })
+                    );
+                    
+                    // Update state
+                    editorsData = editorsWithSkills;
+                    filteredEditors = [...editorsData];
+                    
+                    // Extract unique values for filters
+                    uniqueLocations = [...new Set(editorsData.map(editor => editor.location).filter(Boolean))];
+                    uniqueSpecializations = [...new Set(
+                        editorsData.flatMap(editor => 
+                            editor.specializations ? editor.specializations.split(',').map(s => s.trim()) : []
+                        )
+                    )];
+                    uniqueSoftware = [...new Set(editorsData.map(editor => editor.most_proficient_sw).filter(Boolean))];
+                    
+                    // Update UI
+                    updateDatabaseStatus('Connected to Supabase Database', 'connected');
+                    updateDatabaseStats();
+                    populateFilterOptions();
+                    renderEditors();
+                    
+                    // Hide loading, show editor grid
+                    document.getElementById('loadingContainer').style.display = 'none';
+                    document.getElementById('editorGrid').style.display = 'grid';
+                    
+                    showToast('Data Loaded', `Successfully loaded ${editorsData.length} editors from the database.`, 'success');
+                } catch (error) {
+                    console.error('Error fetching data:', error);
+                    updateDatabaseStatus('Failed to connect to database', 'error');
+                    showToast('Connection Error', 'Failed to load data from Supabase. Please try again.', 'error');
+                    
+                    // Hide loading, show error message
+                    document.getElementById('loadingContainer').innerHTML = `
+                        <div class="text-center">
+                            <i class="fas fa-exclamation-triangle fa-3x mb-3 text-danger"></i>
+                            <h4>Failed to load data</h4>
+                            <p class="text-secondary">Please check your connection and try again.</p>
+                            <button class="btn btn-primary mt-3" onclick="fetchEditorsData()">
+                                <i class="fas fa-redo me-2"></i>Retry
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            // Update database status
+            function updateDatabaseStatus(text, status) {
+                const statusIndicator = document.getElementById('dbStatusIndicator');
+                const statusText = document.getElementById('dbStatusText');
                 
-                // Fetch skills for each editor
-                const editorsWithSkills = await Promise.all(
-                    editors.map(async (editor) => {
-                        const { data: skills, error: skillsError } = await supabase
-                            .from('editor_skills')
-                            .select('*')
-                            .eq('editor_id', editor.id);
-                        
-                        if (skillsError) {
-                            console.error('Error fetching skills for editor', editor.id, skillsError);
-                            return { ...editor, skills: [] };
+                statusText.textContent = text;
+                
+                if (status === 'connected') {
+                    statusIndicator.style.backgroundColor = 'var(--primary-green)';
+                } else if (status === 'connecting') {
+                    statusIndicator.style.backgroundColor = '#ffc107';
+                } else {
+                    statusIndicator.style.backgroundColor = 'var(--accent-purple)';
+                }
+            }
+
+            // Update database statistics
+            function updateDatabaseStats() {
+                const editorCount = editorsData.length;
+                const skillCount = editorsData.reduce((total, editor) => total + (editor.skills ? editor.skills.length : 0), 0);
+                const locationCount = uniqueLocations.length;
+                
+                document.getElementById('editorCount').textContent = editorCount;
+                document.getElementById('skillCount').textContent = skillCount;
+                document.getElementById('locationCount').textContent = locationCount;
+            }
+
+            // Populate filter options with data from database
+            function populateFilterOptions() {
+                // Populate specializations
+                const specializationFilter = document.getElementById('specializationFilter');
+                uniqueSpecializations.forEach(spec => {
+                    const option = document.createElement('option');
+                    option.value = spec;
+                    option.textContent = spec;
+                    specializationFilter.appendChild(option);
+                });
+                
+                // Populate software
+                const softwareFilter = document.getElementById('softwareFilter');
+                uniqueSoftware.forEach(sw => {
+                    const option = document.createElement('option');
+                    option.value = sw;
+                    option.textContent = sw;
+                    softwareFilter.appendChild(option);
+                });
+            }
+
+            // Setup event listeners
+            function setupEventListeners() {
+                document.getElementById('applyFilters').addEventListener('click', applyFilters);
+                document.getElementById('resetFilters').addEventListener('click', resetFilters);
+                document.getElementById('modalConnectBtn').addEventListener('click', connectOnWhatsApp);
+                document.getElementById('refreshData').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    fetchEditorsData();
+                });
+                
+                // Location input event listeners
+                const locationInput = document.getElementById('locationFilter');
+                const locationSuggestions = document.getElementById('locationSuggestions');
+                
+                locationInput.addEventListener('input', function() {
+                    const value = this.value.toLowerCase();
+                    if (value.length > 0) {
+                        showLocationSuggestions(value);
+                    } else {
+                        locationSuggestions.style.display = 'none';
+                    }
+                    selectedLocationIndex = -1;
+                });
+                
+                locationInput.addEventListener('keydown', function(e) {
+                    const suggestions = locationSuggestions.querySelectorAll('.location-suggestion');
+                    
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        selectedLocationIndex = Math.min(selectedLocationIndex + 1, suggestions.length - 1);
+                        updateActiveSuggestion(suggestions);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        selectedLocationIndex = Math.max(selectedLocationIndex - 1, -1);
+                        updateActiveSuggestion(suggestions);
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (selectedLocationIndex >= 0 && suggestions[selectedLocationIndex]) {
+                            selectLocation(suggestions[selectedLocationIndex].textContent);
                         }
-                        
-                        return { ...editor, skills };
-                    })
+                    } else if (e.key === 'Escape') {
+                        locationSuggestions.style.display = 'none';
+                        selectedLocationIndex = -1;
+                    }
+                });
+                
+                // Click outside to close suggestions
+                document.addEventListener('click', function(e) {
+                    if (!locationInput.contains(e.target) && !locationSuggestions.contains(e.target)) {
+                        locationSuggestions.style.display = 'none';
+                    }
+                });
+            }
+
+            // Show location suggestions
+            function showLocationSuggestions(query) {
+                const locationSuggestions = document.getElementById('locationSuggestions');
+                locationSuggestions.innerHTML = '';
+                
+                const filteredLocations = uniqueLocations.filter(location => 
+                    location.toLowerCase().includes(query)
                 );
                 
-                // Update state
-                editorsData = editorsWithSkills;
-                filteredEditors = [...editorsData];
-                
-                // Extract unique values for filters
-                uniqueLocations = [...new Set(editorsData.map(editor => editor.location).filter(Boolean))];
-                uniqueSpecializations = [...new Set(
-                    editorsData.flatMap(editor => 
-                        editor.specializations ? editor.specializations.split(',').map(s => s.trim()) : []
-                    )
-                )];
-                uniqueSoftware = [...new Set(editorsData.map(editor => editor.most_proficient_sw).filter(Boolean))];
-                
-                // Update UI
-                updateDatabaseStatus('Connected to Supabase Database', 'connected');
-                updateDatabaseStats();
-                populateFilterOptions();
-                renderEditors();
-                
-                // Hide loading, show editor grid
-                document.getElementById('loadingContainer').style.display = 'none';
-                document.getElementById('editorGrid').style.display = 'grid';
-                
-                showToast('Data Loaded', `Successfully loaded ${editorsData.length} editors from the database.`, 'success');
-            } catch (error) {
-                console.error('Error fetching data:', error);
-                updateDatabaseStatus('Failed to connect to database', 'error');
-                showToast('Connection Error', 'Failed to load data from Supabase. Please try again.', 'error');
-                
-                // Hide loading, show error message
-                document.getElementById('loadingContainer').innerHTML = `
-                    <div class="text-center">
-                        <i class="fas fa-exclamation-triangle fa-3x mb-3 text-danger"></i>
-                        <h4>Failed to load data</h4>
-                        <p class="text-secondary">Please check your connection and try again.</p>
-                        <button class="btn btn-primary mt-3" onclick="fetchEditorsData()">
-                            <i class="fas fa-redo me-2"></i>Retry
-                        </button>
-                    </div>
-                `;
-            }
-        }
-
-        // Update database status
-        function updateDatabaseStatus(text, status) {
-            const statusIndicator = document.getElementById('dbStatusIndicator');
-            const statusText = document.getElementById('dbStatusText');
-            
-            statusText.textContent = text;
-            
-            if (status === 'connected') {
-                statusIndicator.style.backgroundColor = 'var(--primary-green)';
-            } else if (status === 'connecting') {
-                statusIndicator.style.backgroundColor = '#ffc107';
-            } else {
-                statusIndicator.style.backgroundColor = 'var(--accent-purple)';
-            }
-        }
-
-        // Update database statistics
-        function updateDatabaseStats() {
-            const editorCount = editorsData.length;
-            const skillCount = editorsData.reduce((total, editor) => total + (editor.skills ? editor.skills.length : 0), 0);
-            const locationCount = uniqueLocations.length;
-            
-            document.getElementById('editorCount').textContent = editorCount;
-            document.getElementById('skillCount').textContent = skillCount;
-            document.getElementById('locationCount').textContent = locationCount;
-        }
-
-        // Populate filter options with data from database
-        function populateFilterOptions() {
-            // Populate specializations
-            const specializationFilter = document.getElementById('specializationFilter');
-            uniqueSpecializations.forEach(spec => {
-                const option = document.createElement('option');
-                option.value = spec;
-                option.textContent = spec;
-                specializationFilter.appendChild(option);
-            });
-            
-            // Populate software
-            const softwareFilter = document.getElementById('softwareFilter');
-            uniqueSoftware.forEach(sw => {
-                const option = document.createElement('option');
-                option.value = sw;
-                option.textContent = sw;
-                softwareFilter.appendChild(option);
-            });
-        }
-
-        // Setup event listeners
-        function setupEventListeners() {
-            document.getElementById('applyFilters').addEventListener('click', applyFilters);
-            document.getElementById('resetFilters').addEventListener('click', resetFilters);
-            document.getElementById('modalConnectBtn').addEventListener('click', connectOnWhatsApp);
-            document.getElementById('refreshData').addEventListener('click', function(e) {
-                e.preventDefault();
-                fetchEditorsData();
-            });
-            
-            // Location input event listeners
-            const locationInput = document.getElementById('locationFilter');
-            const locationSuggestions = document.getElementById('locationSuggestions');
-            
-            locationInput.addEventListener('input', function() {
-                const value = this.value.toLowerCase();
-                if (value.length > 0) {
-                    showLocationSuggestions(value);
-                } else {
-                    locationSuggestions.style.display = 'none';
-                }
-                selectedLocationIndex = -1;
-            });
-            
-            locationInput.addEventListener('keydown', function(e) {
-                const suggestions = locationSuggestions.querySelectorAll('.location-suggestion');
-                
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    selectedLocationIndex = Math.min(selectedLocationIndex + 1, suggestions.length - 1);
-                    updateActiveSuggestion(suggestions);
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    selectedLocationIndex = Math.max(selectedLocationIndex - 1, -1);
-                    updateActiveSuggestion(suggestions);
-                } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    if (selectedLocationIndex >= 0 && suggestions[selectedLocationIndex]) {
-                        selectLocation(suggestions[selectedLocationIndex].textContent);
-                    }
-                } else if (e.key === 'Escape') {
-                    locationSuggestions.style.display = 'none';
-                    selectedLocationIndex = -1;
-                }
-            });
-            
-            // Click outside to close suggestions
-            document.addEventListener('click', function(e) {
-                if (!locationInput.contains(e.target) && !locationSuggestions.contains(e.target)) {
-                    locationSuggestions.style.display = 'none';
-                }
-            });
-        }
-
-        // Show location suggestions
-        function showLocationSuggestions(query) {
-            const locationSuggestions = document.getElementById('locationSuggestions');
-            locationSuggestions.innerHTML = '';
-            
-            const filteredLocations = uniqueLocations.filter(location => 
-                location.toLowerCase().includes(query)
-            );
-            
-            if (filteredLocations.length > 0) {
-                filteredLocations.forEach(location => {
-                    const suggestion = document.createElement('div');
-                    suggestion.className = 'location-suggestion';
-                    suggestion.textContent = location;
-                    suggestion.addEventListener('click', function() {
-                        selectLocation(location);
+                if (filteredLocations.length > 0) {
+                    filteredLocations.forEach(location => {
+                        const suggestion = document.createElement('div');
+                        suggestion.className = 'location-suggestion';
+                        suggestion.textContent = location;
+                        suggestion.addEventListener('click', function() {
+                            selectLocation(location);
+                        });
+                        locationSuggestions.appendChild(suggestion);
                     });
-                    locationSuggestions.appendChild(suggestion);
-                });
-                locationSuggestions.style.display = 'block';
-            } else {
-                locationSuggestions.style.display = 'none';
-            }
-        }
-
-        // Update active suggestion styling
-        function updateActiveSuggestion(suggestions) {
-            suggestions.forEach((suggestion, index) => {
-                if (index === selectedLocationIndex) {
-                    suggestion.classList.add('active');
+                    locationSuggestions.style.display = 'block';
                 } else {
-                    suggestion.classList.remove('active');
+                    locationSuggestions.style.display = 'none';
                 }
-            });
-        }
+            }
 
-        // Select a location from suggestions
-        function selectLocation(location) {
-            document.getElementById('locationFilter').value = location;
-            document.getElementById('locationSuggestions').style.display = 'none';
-            selectedLocationIndex = -1;
-        }
+            // Update active suggestion styling
+            function updateActiveSuggestion(suggestions) {
+                suggestions.forEach((suggestion, index) => {
+                    if (index === selectedLocationIndex) {
+                        suggestion.classList.add('active');
+                    } else {
+                        suggestion.classList.remove('active');
+                    }
+                });
+            }
 
-        // Render editor cards
-        function renderEditors() {
-            const container = document.getElementById('editorGrid');
-            container.innerHTML = '';
+            // Select a location from suggestions
+            function selectLocation(location) {
+                document.getElementById('locationFilter').value = location;
+                document.getElementById('locationSuggestions').style.display = 'none';
+                selectedLocationIndex = -1;
+            }
 
-            if (filteredEditors.length === 0) {
-                container.innerHTML = `
-                    <div class="col-12">
-                        <div class="text-center py-5">
-                            <i class="fas fa-search fa-3x mb-3 text-secondary"></i>
-                            <h4>No editors found</h4>
-                            <p class="text-secondary">Try adjusting your filters to see more results.</p>
+            // Render editor cards
+            function renderEditors() {
+                const container = document.getElementById('editorGrid');
+                container.innerHTML = '';
+
+                if (filteredEditors.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="text-center py-5">
+                                <i class="fas fa-search fa-3x mb-3 text-secondary"></i>
+                                <h4>No editors found</h4>
+                                <p class="text-secondary">Try adjusting your filters to see more results.</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Create editor cards
+                filteredEditors.forEach((editor, index) => {
+                    const card = createEditorCard(editor);
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    container.appendChild(card);
+                });
+            }
+
+            // Create an editor card element
+            function createEditorCard(editor) {
+                const card = document.createElement('div');
+                card.className = 'editor-card';
+
+                const skills = (editor.skills || []).slice(0, 3).map(skill => `
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>${skill.skill_name}</span>
+                            <span>${skill.proficiency}/5</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: ${skill.proficiency * 20}%"></div>
+                        </div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="editor-header">
+                        <div class="editor-avatar">${editor.name ? editor.name.split(' ').map(n => n[0]).join('') : 'ED'}</div>
+                        <div class="editor-name">${editor.name || 'Unknown Editor'}</div>
+                        <div class="editor-location">
+                            <i class="fas fa-map-marker-alt me-1"></i> ${editor.location || 'Unknown Location'}
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <div class="editor-info">
+                            <div class="editor-info-item">
+                                <div class="editor-info-label">Specialization:</div>
+                                <div class="editor-info-value">${editor.specializations || 'Not specified'}</div>
+                            </div>
+                            <div class="editor-info-item">
+                                <div class="editor-info-label">Experience:</div>
+                                <div class="editor-info-value">${editor.years_experience ? editor.years_experience + ' years' : 'Not specified'}</div>
+                            </div>
+                            <div class="editor-info-item">
+                                <div class="editor-info-label">Software:</div>
+                                <div class="editor-info-value">${editor.most_proficient_sw || 'Not specified'}</div>
+                            </div>
+                            <div class="editor-info-item">
+                                <div class="editor-info-label">Work Type:</div>
+                                <div class="editor-info-value">${editor.preferred_work || 'Not specified'}</div>
+                            </div>
+                        </div>
+                        <div class="editor-skills">
+                            <div class="editor-skills-title">Top Skills</div>
+                            ${skills || '<p class="text-secondary">No skills listed</p>'}
+                        </div>
+                    </div>
+                    <div class="editor-footer">
+                        <div class="editor-rate">$${editor.hourly_rate || '0'}/hr</div>
+                        <div class="editor-actions">
+                            <button class="btn-editor btn-view" data-id="${editor.id}">
+                                <i class="fas fa-eye me-1"></i>View
+                            </button>
+                            <button class="btn-editor btn-connect" data-id="${editor.id}">
+                                <i class="fab fa-whatsapp me-1"></i>Connect
+                            </button>
                         </div>
                     </div>
                 `;
-                return;
+
+                // Add event listeners to buttons
+                const viewBtn = card.querySelector('.btn-view');
+                const connectBtn = card.querySelector('.btn-connect');
+
+                viewBtn.addEventListener('click', () => showEditorProfile(editor));
+                connectBtn.addEventListener('click', () => connectOnWhatsApp(editor));
+
+                return card;
             }
 
-            // Create editor cards
-            filteredEditors.forEach((editor, index) => {
-                const card = createEditorCard(editor);
-                card.style.animationDelay = `${index * 0.1}s`;
-                container.appendChild(card);
-            });
-        }
+            // Apply filters
+            function applyFilters() {
+                const location = document.getElementById('locationFilter').value.toLowerCase();
+                const specialization = document.getElementById('specializationFilter').value;
+                const software = document.getElementById('softwareFilter').value;
+                const experience = document.getElementById('experienceFilter').value;
+                const rate = document.getElementById('rateFilter').value;
+                const workType = document.getElementById('workTypeFilter').value;
 
-        // Create an editor card element
-        function createEditorCard(editor) {
-            const card = document.createElement('div');
-            card.className = 'editor-card';
-
-            const skills = (editor.skills || []).slice(0, 3).map(skill => `
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span>${skill.skill_name}</span>
-                        <span>${skill.proficiency}/5</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: ${skill.proficiency * 20}%"></div>
-                    </div>
-                </div>
-            `).join('');
-
-            card.innerHTML = `
-                <div class="editor-header">
-                    <div class="editor-avatar">${editor.name ? editor.name.split(' ').map(n => n[0]).join('') : 'ED'}</div>
-                    <div class="editor-name">${editor.name || 'Unknown Editor'}</div>
-                    <div class="editor-location">
-                        <i class="fas fa-map-marker-alt me-1"></i> ${editor.location || 'Unknown Location'}
-                    </div>
-                </div>
-                <div class="editor-body">
-                    <div class="editor-info">
-                        <div class="editor-info-item">
-                            <div class="editor-info-label">Specialization:</div>
-                            <div class="editor-info-value">${editor.specializations || 'Not specified'}</div>
-                        </div>
-                        <div class="editor-info-item">
-                            <div class="editor-info-label">Experience:</div>
-                            <div class="editor-info-value">${editor.years_experience ? editor.years_experience + ' years' : 'Not specified'}</div>
-                        </div>
-                        <div class="editor-info-item">
-                            <div class="editor-info-label">Software:</div>
-                            <div class="editor-info-value">${editor.most_proficient_sw || 'Not specified'}</div>
-                        </div>
-                        <div class="editor-info-item">
-                            <div class="editor-info-label">Work Type:</div>
-                            <div class="editor-info-value">${editor.preferred_work || 'Not specified'}</div>
-                        </div>
-                    </div>
-                    <div class="editor-skills">
-                        <div class="editor-skills-title">Top Skills</div>
-                        ${skills || '<p class="text-secondary">No skills listed</p>'}
-                    </div>
-                </div>
-                <div class="editor-footer">
-                    <div class="editor-rate">$${editor.hourly_rate || '0'}/hr</div>
-                    <div class="editor-actions">
-                        <button class="btn-editor btn-view" data-id="${editor.id}">
-                            <i class="fas fa-eye me-1"></i>View
-                        </button>
-                        <button class="btn-editor btn-connect" data-id="${editor.id}">
-                            <i class="fab fa-whatsapp me-1"></i>Connect
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            // Add event listeners to buttons
-            const viewBtn = card.querySelector('.btn-view');
-            const connectBtn = card.querySelector('.btn-connect');
-
-            viewBtn.addEventListener('click', () => showEditorProfile(editor));
-            connectBtn.addEventListener('click', () => connectOnWhatsApp(editor));
-
-            return card;
-        }
-
-        // Apply filters
-        function applyFilters() {
-            const location = document.getElementById('locationFilter').value.toLowerCase();
-            const specialization = document.getElementById('specializationFilter').value;
-            const software = document.getElementById('softwareFilter').value;
-            const experience = document.getElementById('experienceFilter').value;
-            const rate = document.getElementById('rateFilter').value;
-            const workType = document.getElementById('workTypeFilter').value;
-
-            filteredEditors = editorsData.filter(editor => {
-                // Location filter
-                if (location && editor.location && !editor.location.toLowerCase().includes(location)) {
-                    return false;
-                }
-
-                // Specialization filter
-                if (specialization && editor.specializations && !editor.specializations.includes(specialization)) {
-                    return false;
-                }
-
-                // Software filter
-                if (software && editor.most_proficient_sw !== software) {
-                    return false;
-                }
-
-                // Experience filter
-                if (experience && editor.years_experience && editor.years_experience < parseInt(experience)) {
-                    return false;
-                }
-
-                // Rate filter
-                if (rate && editor.hourly_rate) {
-                    const rateValue = parseInt(rate);
-                    if (rateValue === 101 && editor.hourly_rate <= 100) {
-                        return false;
-                    } else if (rateValue !== 101 && editor.hourly_rate > rateValue) {
+                filteredEditors = editorsData.filter(editor => {
+                    // Location filter
+                    if (location && editor.location && !editor.location.toLowerCase().includes(location)) {
                         return false;
                     }
-                }
 
-                // Work type filter
-                if (workType && editor.preferred_work !== workType) {
-                    return false;
-                }
+                    // Specialization filter
+                    if (specialization && editor.specializations && !editor.specializations.includes(specialization)) {
+                        return false;
+                    }
 
-                return true;
-            });
+                    // Software filter
+                    if (software && editor.most_proficient_sw !== software) {
+                        return false;
+                    }
 
-            renderEditors();
-            showToast('Filters Applied', `Found ${filteredEditors.length} editors matching your criteria.`, 'success');
-        }
+                    // Experience filter
+                    if (experience && editor.years_experience && editor.years_experience < parseInt(experience)) {
+                        return false;
+                    }
 
-        // Reset filters
-        function resetFilters() {
-            document.getElementById('locationFilter').value = '';
-            document.getElementById('specializationFilter').value = '';
-            document.getElementById('softwareFilter').value = '';
-            document.getElementById('experienceFilter').value = '';
-            document.getElementById('rateFilter').value = '';
-            document.getElementById('workTypeFilter').value = '';
+                    // Rate filter
+                    if (rate && editor.hourly_rate) {
+                        const rateValue = parseInt(rate);
+                        if (rateValue === 101 && editor.hourly_rate <= 100) {
+                            return false;
+                        } else if (rateValue !== 101 && editor.hourly_rate > rateValue) {
+                            return false;
+                        }
+                    }
 
-            filteredEditors = [...editorsData];
-            renderEditors();
-            showToast('Filters Reset', 'All filters have been cleared.', 'success');
-        }
+                    // Work type filter
+                    if (workType && editor.preferred_work !== workType) {
+                        return false;
+                    }
 
-        // Show editor profile modal
-        function showEditorProfile(editor) {
-            currentEditor = editor;
-            
-            const specializations = editor.specializations ? editor.specializations.split(',').map(s => 
-                `<span class="tag">${s.trim()}</span>`
-            ).join('') : '<span class="tag">Not specified</span>';
+                    return true;
+                });
 
-            const skills = (editor.skills || []).map(skill => `
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span>${skill.skill_name}</span>
-                        <span>${skill.proficiency}/5</span>
+                renderEditors();
+                showToast('Filters Applied', `Found ${filteredEditors.length} editors matching your criteria.`, 'success');
+            }
+
+            // Reset filters
+            function resetFilters() {
+                document.getElementById('locationFilter').value = '';
+                document.getElementById('specializationFilter').value = '';
+                document.getElementById('softwareFilter').value = '';
+                document.getElementById('experienceFilter').value = '';
+                document.getElementById('rateFilter').value = '';
+                document.getElementById('workTypeFilter').value = '';
+
+                filteredEditors = [...editorsData];
+                renderEditors();
+                showToast('Filters Reset', 'All filters have been cleared.', 'success');
+            }
+
+            // Show editor profile modal
+            function showEditorProfile(editor) {
+                currentEditor = editor;
+                
+                const specializations = editor.specializations ? editor.specializations.split(',').map(s => 
+                    `<span class="tag">${s.trim()}</span>`
+                ).join('') : '<span class="tag">Not specified</span>';
+
+                const skills = (editor.skills || []).map(skill => `
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>${skill.skill_name}</span>
+                            <span>${skill.proficiency}/5</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: ${skill.proficiency * 20}%"></div>
+                        </div>
                     </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: ${skill.proficiency * 20}%"></div>
-                    </div>
-                </div>
-            `).join('');
+                `).join('');
 
-            const profileContent = document.getElementById('editorProfileContent');
-            profileContent.innerHTML = `
-                <div class="row">
-                    <div class="col-md-4 text-center mb-3">
-                        <div class="editor-avatar mx-auto" style="width: 120px; height: 120px; font-size: 3rem;">
-                            ${editor.name ? editor.name.split(' ').map(n => n[0]).join('') : 'ED'}
+                const profileContent = document.getElementById('editorProfileContent');
+                profileContent.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="editor-avatar mx-auto" style="width: 120px; height: 120px; font-size: 3rem;">
+                                ${editor.name ? editor.name.split(' ').map(n => n[0]).join('') : 'ED'}
+                            </div>
+                            <h4 class="mt-3">${editor.name || 'Unknown Editor'}</h4>
+                            <p><i class="fas fa-map-marker-alt me-1"></i> ${editor.location || 'Unknown Location'}</p>
+                            <div class="editor-rate d-inline-block mt-2">$${editor.hourly_rate || '0'}/hr</div>
                         </div>
-                        <h4 class="mt-3">${editor.name || 'Unknown Editor'}</h4>
-                        <p><i class="fas fa-map-marker-alt me-1"></i> ${editor.location || 'Unknown Location'}</p>
-                        <div class="editor-rate d-inline-block mt-2">$${editor.hourly_rate || '0'}/hr</div>
-                    </div>
-                    <div class="col-md-8">
-                        <div class="profile-section">
-                            <h5>About</h5>
-                            <div class="profile-info">
-                                <div class="profile-label">Languages:</div>
-                                <div class="profile-value">${editor.languages || 'Not specified'}</div>
-                            </div>
-                            <div class="profile-info">
-                                <div class="profile-label">Experience:</div>
-                                <div class="profile-value">${editor.years_experience ? editor.years_experience + ' years' : 'Not specified'}</div>
-                            </div>
-                            <div class="profile-info">
-                                <div class="profile-label">Preferred Work:</div>
-                                <div class="profile-value">${editor.preferred_work || 'Not specified'}</div>
-                            </div>
-                            <div class="profile-info">
-                                <div class="profile-label">Day Rate:</div>
-                                <div class="profile-value">$${editor.day_rate || '0'}</div>
-                            </div>
-                        </div>
-                        
-                        <div class="profile-section">
-                            <h5>Specializations</h5>
-                            <div class="tag-container">
-                                ${specializations}
-                            </div>
-                        </div>
-                        
-                        <div class="profile-section">
-                            <h5>Skills & Proficiency</h5>
-                            ${skills || '<p>No skills listed</p>'}
-                        </div>
-                        
-                        <div class="profile-section">
-                            <h5>Contact & Portfolio</h5>
-                            <div class="profile-info">
-                                <div class="profile-label">Email:</div>
-                                <div class="profile-value">${editor.email || 'Not provided'}</div>
-                            </div>
-                            <div class="profile-info">
-                                <div class="profile-label">Phone:</div>
-                                <div class="profile-value">${editor.phone || 'Not provided'}</div>
-                            </div>
-                            <div class="profile-info">
-                                <div class="profile-label">Portfolio:</div>
-                                <div class="profile-value">
-                                    ${editor.portfolio_link ? 
-                                        `<a href="${editor.portfolio_link}" target="_blank">${editor.portfolio_link}</a>` : 
-                                        'Not provided'
-                                    }
+                        <div class="col-md-8">
+                            <div class="profile-section">
+                                <h5>About</h5>
+                                <div class="profile-info">
+                                    <div class="profile-label">Languages:</div>
+                                    <div class="profile-value">${editor.languages || 'Not specified'}</div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">Experience:</div>
+                                    <div class="profile-value">${editor.years_experience ? editor.years_experience + ' years' : 'Not specified'}</div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">Preferred Work:</div>
+                                    <div class="profile-value">${editor.preferred_work || 'Not specified'}</div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">Day Rate:</div>
+                                    <div class="profile-value">$${editor.day_rate || '0'}</div>
                                 </div>
                             </div>
-                            <div class="profile-info">
-                                <div class="profile-label">LinkedIn:</div>
-                                <div class="profile-value">
-                                    ${editor.linkedin_url ? 
-                                        `<a href="${editor.linkedin_url}" target="_blank">${editor.linkedin_url}</a>` : 
-                                        'Not provided'
-                                    }
+                            
+                            <div class="profile-section">
+                                <h5>Specializations</h5>
+                                <div class="tag-container">
+                                    ${specializations}
+                                </div>
+                            </div>
+                            
+                            <div class="profile-section">
+                                <h5>Skills & Proficiency</h5>
+                                ${skills || '<p>No skills listed</p>'}
+                            </div>
+                            
+                            <div class="profile-section">
+                                <h5>Contact & Portfolio</h5>
+                                <div class="profile-info">
+                                    <div class="profile-label">Email:</div>
+                                    <div class="profile-value">${editor.email || 'Not provided'}</div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">Phone:</div>
+                                    <div class="profile-value">${editor.phone || 'Not provided'}</div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">Portfolio:</div>
+                                    <div class="profile-value">
+                                        ${editor.portfolio_link ? 
+                                            `<a href="${editor.portfolio_link}" target="_blank">${editor.portfolio_link}</a>` : 
+                                            'Not provided'
+                                        }
+                                    </div>
+                                </div>
+                                <div class="profile-info">
+                                    <div class="profile-label">LinkedIn:</div>
+                                    <div class="profile-value">
+                                        ${editor.linkedin_url ? 
+                                            `<a href="${editor.linkedin_url}" target="_blank">${editor.linkedin_url}</a>` : 
+                                            'Not provided'
+                                        }
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            `;
+                `;
 
-            const modal = new bootstrap.Modal(document.getElementById('editorProfileModal'));
-            modal.show();
-        }
-
-        // Connect on WhatsApp
-        function connectOnWhatsApp(editor) {
-            if (!editor) {
-                editor = currentEditor;
+                const modal = new bootstrap.Modal(document.getElementById('editorProfileModal'));
+                modal.show();
             }
-            
-            if (!editor || !editor.phone) {
-                showToast('Contact Error', 'This editor has not provided a phone number.', 'error');
-                return;
-            }
-            
-            const message = `Hi ${editor.name || 'there'}, I found your profile on EditorConnect and I'm interested in discussing a potential project with you.`;
-            const whatsappUrl = `https://wa.me/${editor.phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;
-            
-            window.open(whatsappUrl, '_blank');
-            showToast('Connecting to WhatsApp', `Opening WhatsApp to connect with ${editor.name || 'the editor'}.`, 'success');
-        }
 
-        // Show toast notification
-        function showToast(title, message, type) {
-            const toastContainer = document.getElementById('toastContainer');
-            
-            const toast = document.createElement('div');
-            toast.className = `custom-toast toast-${type}`;
-            
-            const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
-            
-            toast.innerHTML = `
-                <div class="toast-icon">
-                    <i class="fas ${iconClass}"></i>
-                </div>
-                <div class="toast-content">
-                    <div class="toast-title">${title}</div>
-                    <div class="toast-message">${message}</div>
-                </div>
-            `;
-            
-            toastContainer.appendChild(toast);
-            
-            // Auto remove after 5 seconds
-            setTimeout(() => {
-                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+            // Connect on WhatsApp
+            function connectOnWhatsApp(editor) {
+                if (!editor) {
+                    editor = currentEditor;
+                }
+                
+                if (!editor || !editor.phone) {
+                    showToast('Contact Error', 'This editor has not provided a phone number.', 'error');
+                    return;
+                }
+                
+                const message = `Hi ${editor.name || 'there'}, I found your profile on EditorConnect and I'm interested in discussing a potential project with you.`;
+                const whatsappUrl = `https://wa.me/${editor.phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;
+                
+                window.open(whatsappUrl, '_blank');
+                showToast('Connecting to WhatsApp', `Opening WhatsApp to connect with ${editor.name || 'the editor'}.`, 'success');
+            }
+
+            // Show toast notification
+            function showToast(title, message, type) {
+                const toastContainer = document.getElementById('toastContainer');
+                
+                const toast = document.createElement('div');
+                toast.className = `custom-toast toast-${type}`;
+                
+                const iconClass = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+                
+                toast.innerHTML = `
+                    <div class="toast-icon">
+                        <i class="fas ${iconClass}"></i>
+                    </div>
+                    <div class="toast-content">
+                        <div class="toast-title">${title}</div>
+                        <div class="toast-message">${message}</div>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toast);
+                
+                // Auto remove after 5 seconds
                 setTimeout(() => {
-                    toastContainer.removeChild(toast);
-                }, 300);
-            }, 5000);
+                    toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => {
+                        toastContainer.removeChild(toast);
+                    }, 300);
+                }, 5000);
+            }
+
+            // Initialize the app
+            setupEventListeners();
+            fetchEditorsData();
         }
     </script>
 
